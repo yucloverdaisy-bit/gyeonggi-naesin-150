@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>경기도 중등 내신 150점 산출기</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --surface-soft: #eef3f0;
+      --surface-muted: #f7f9f8;
+      --border: #dce5e0;
+      --border-strong: #c2d1c9;
+      --text: #15241e;
+      --text-sub: #53665d;
+      --text-muted: #7c8e85;
+      --primary: #12473b;
+      --primary-hover: #0e382e;
+      --primary-soft: #e3efe9;
+      --accent: #227c62;
+      --danger: #c63d3d;
+      --danger-soft: #fdecec;
+      --warn: #b4690e;
+      --warn-soft: #fef6e8;
+      --badge-a-bg: #e3f5ec;
+      --badge-a-fg: #116b45;
+      --badge-b-bg: #e7f1fb;
+      --badge-b-fg: #1b5fa7;
+      --badge-c-bg: #fef4e2;
+      --badge-c-fg: #9c5c0c;
+      --badge-d-bg: #fdebe8;
+      --badge-d-fg: #b43c2a;
+      --badge-e-bg: #f1f2f4;
+      --badge-e-fg: #5c636a;
+      --shadow: 0 2px 12px rgba(18, 71, 59, 0.06);
+      --radius: 18px;
+      --radius-sm: 11px;
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1613;
+        --surface: #16211d;
+        --surface-soft: #1d2c26;
+        --surface-muted: #1b2823;
+        --border: #2a3d35;
+        --border-strong: #3a5247;
+        --text: #ecf3ef;
+        --text-sub: #a8bdb3;
+        --text-muted: #7b9288;
+        --primary: #1d6b58;
+        --primary-hover: #24826b;
+        --primary-soft: #1a3830;
+        --accent: #3eb489;
+        --danger: #f06e6e;
+        --danger-soft: #3a1f21;
+        --warn: #f0a742;
+        --warn-soft: #362916;
+        --badge-a-bg: #163b2b;
+        --badge-a-fg: #6ee7b7;
+        --badge-b-bg: #17304a;
+        --badge-b-fg: #7dd3fc;
+        --badge-c-bg: #3b2d15;
+        --badge-c-fg: #fcd34d;
+        --badge-d-bg: #3f201d;
+        --badge-d-fg: #fca5a5;
+        --badge-e-bg: #252b2e;
+        --badge-e-fg: #b0b8be;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .hero {
+      padding: 6px 2px 4px;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .hero-desc {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    @media (prefers-color-scheme: dark) {
+      .pill {
+        color: #8ce0c3;
+      }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .card-badge {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .card-sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    /* All Semesters Matrix Table */
+    .matrix-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-muted);
+      -webkit-overflow-scrolling: touch;
+    }
+    .matrix-table {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    .matrix-table th,
+    .matrix-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .matrix-table thead th {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .matrix-table th:first-child,
+    .matrix-table td:first-child {
+      position: sticky;
+      left: 0;
+      background: var(--surface);
+      text-align: left;
+      padding-left: 12px;
+      font-weight: 600;
+      z-index: 1;
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .matrix-table thead th:first-child {
+      background: var(--surface-soft);
+      z-index: 2;
+    }
+    .matrix-group-row td {
+      background: var(--primary-soft) !important;
+      color: var(--primary);
+      font-weight: 800 !important;
+      font-size: 12px;
+      text-align: left !important;
+      padding: 7px 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .matrix-group-row td {
+        color: #8ce0c3;
+      }
+    }
+    .matrix-cell-btn {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 6px;
+    }
+    .matrix-cell-btn:hover {
+      background: var(--surface-soft);
+    }
+    .cell-empty {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .cell-score {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    /* Grade Badge */
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+    }
+    .grade-A { background: var(--badge-a-bg); color: var(--badge-a-fg); }
+    .grade-B { background: var(--badge-b-bg); color: var(--badge-b-fg); }
+    .grade-C { background: var(--badge-c-bg); color: var(--badge-c-fg); }
+    .grade-D { background: var(--badge-d-bg); color: var(--badge-d-fg); }
+    .grade-E { background: var(--badge-e-bg); color: var(--badge-e-fg); }
+    .grade-none { background: var(--surface-soft); color: var(--text-muted); }
+
+    /* Semester Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+      padding-bottom: 1px;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 9px 12px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 800;
+    }
+    @media (prefers-color-scheme: dark) {
+      .tab-btn.active {
+        color: #8ce0c3;
+        border-bottom-color: #3eb489;
+      }
+    }
+
+    /* Section subheader */
+    .sem-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sem-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .sem-live-score {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .control-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    select, input[type="text"], input[type="number"] {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    select:focus, input[type="text"]:focus, input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(34, 124, 98, 0.14);
+    }
+    .control-select {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    /* Subject Rows */
+    .subj-header {
+      display: grid;
+      grid-template-columns: minmax(76px, 1.3fr) 74px 74px 44px 28px;
+      gap: 6px;
+      padding: 8px 6px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-align: center;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .subj-header span:first-child {
+      text-align: left;
+      padding-left: 6px;
+    }
+    .subj-row {
+      display: grid;
+      grid-template-columns: minmax(76px, 1.3fr) 74px 74px 44px 28px;
+      gap: 6px;
+      align-items: center;
+      padding: 6px 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    .subj-row:last-child {
+      border-bottom: none;
+    }
+    .subj-row input {
+      width: 100%;
+      min-width: 0;
+      padding: 8px 7px;
+      font-size: 13.5px;
+    }
+    .subj-row input[type="number"] {
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+    .subj-row select {
+      width: 100%;
+      padding: 8px 4px;
+      font-size: 13px;
+      text-align: center;
+    }
+    .subj-row.excluded {
+      opacity: 0.48;
+    }
+    .check-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .check-wrap input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+    }
+    .del-btn:hover {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .auto-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 13px;
+      font-family: var(--font-mono);
+    }
+
+    .add-row-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (prefers-color-scheme: dark) {
+      .btn-ghost {
+        color: #8ce0c3;
+      }
+    }
+    .btn-ghost:hover {
+      background: var(--primary-soft);
+    }
+
+    .notice-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* Art & PE */
+    .art-row {
+      display: grid;
+      grid-template-columns: minmax(80px, 1.3fr) 86px 76px 46px 28px;
+      gap: 6px;
+      align-items: center;
+      padding: 6px 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    .art-header {
+      display: grid;
+      grid-template-columns: minmax(80px, 1.3fr) 86px 76px 46px 28px;
+      gap: 6px;
+      padding: 8px 6px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-align: center;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .art-header span:first-child {
+      text-align: left;
+      padding-left: 6px;
+    }
+    .art-row input[type="text"],
+    .art-row input[type="number"],
+    .art-row select {
+      width: 100%;
+      min-width: 0;
+      padding: 8px 6px;
+      font-size: 13.5px;
+    }
+    .art-row input[type="number"] {
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+    .art-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .art-stat {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .art-stat-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .art-stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+    }
+    .art-stat-val span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-left: 2px;
+    }
+
+    .checkbox-banner {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .checkbox-banner input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    /* Dark Green Result Card */
+    .score-card {
+      background: #12473b;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: 0 10px 26px rgba(18, 71, 59, 0.24);
+    }
+    .score-card-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 4px;
+    }
+    .score-card-title {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .score-big-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .score-big {
+      font-family: var(--font-mono);
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .score-denom {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #6ee7b7;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .score-hint {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 16px;
+      min-height: 18px;
+    }
+    .score-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 12px;
+    }
+    .sb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    .sb-row.sub {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .sb-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .sb-tag {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-left: 6px;
+      font-weight: 600;
+    }
+    .score-foot {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.5;
+    }
+
+    /* Action Buttons Card */
+    .actions-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 13px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-outline {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .actions-sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 4px 0;
+      gap: 10px;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 6px 4px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .link-btn.danger {
+      color: var(--danger);
+    }
+    .confirm-reset-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .confirm-reset-bar.show {
+      display: flex;
+    }
+    .sample-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .sample-panel.show {
+      display: flex;
+    }
+    .sample-panel-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .sample-panel-row select,
+    .sample-panel-row input[type="number"] {
+      padding: 7px 9px;
+      font-size: 13px;
+    }
+    .sample-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .confirm-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-sm-danger {
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm-cancel {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Formula Guide */
+    .guide-toggle {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .guide-body {
+      display: none;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+    .guide-body.open {
+      display: block;
+    }
+    .guide-body ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .guide-body li {
+      margin-bottom: 5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #15241e;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 760px) {
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .sticky-col {
+        position: sticky;
+        top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .actions-card, .add-row-wrap, .del-btn, .toast, .guide-toggle { display: none !important; }
+      .score-card { background: #12473b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-eyebrow">경기도교육청 고입 내신성적 반영지침 기준</div>
+      <h1 class="hero-title">내 성적을 차곡차곡,<br />교과 내신 150점</h1>
+      <p class="hero-desc">성적표의 원점수만 입력하면 성취도가 자동 적용되고, 전 학년 성적과 학기별 반영 점수까지 한눈에 확인해요.</p>
+      <div class="pill-row">
+        <span class="pill">일반교과 120점</span>
+        <span class="pill">체육·예술 30점</span>
+        <span class="pill">비교과(출결·봉사·활동) 제외</span>
+      </div>
+    </header>
+
+    <!-- All Semesters Overview -->
+    <section class="card" id="all-semesters-card">
+      <div class="card-head">
+        <div>
+          <div class="card-label">ALL SEMESTERS</div>
+          <h2 class="card-title">전 학년 전체 성적표</h2>
+        </div>
+        <span class="card-badge">원점수 · 성취도</span>
+      </div>
+      <p class="card-sub">입력한 모든 과목과 학기 성적을 한눈에 확인하세요. 셀을 누르면 해당 학기 입력칸으로 바로 이동합니다.</p>
+      <div class="matrix-wrap">
+        <table class="matrix-table" id="matrix-table">
+          <thead>
+            <tr>
+              <th>과목 / 학기</th>
+              <th>1학년 2학기</th>
+              <th>2학년 1학기</th>
+              <th>2학년 2학기</th>
+              <th>3학년 1학기</th>
+              <th>3학년 2학기</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <div style="display:flex; flex-direction:column; gap:16px; min-width:0;">
+        <!-- General Subjects -->
+        <section class="card" id="general-card">
+          <div class="card-head">
+            <div>
+              <div class="card-label">GENERAL SUBJECTS</div>
+              <h2 class="card-title">일반교과</h2>
+            </div>
+            <span class="card-badge">120점 만점</span>
+          </div>
+          <p class="card-sub">체육·음악·미술을 제외한 일반교과를 입력하세요. 원점수를 넣으면 성취도(A~E)가 자동 판별되며, 필요 시 직접 바꿀 수 있습니다.</p>
+
+          <div class="tabs" id="gen-tabs"></div>
+
+          <div class="sem-bar">
+            <div class="sem-title" id="gen-sem-title">1학년 2학기 · 12점</div>
+            <div class="sem-live-score" id="gen-sem-live">— / 12점</div>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">성적 상태</span>
+            <select class="control-select" id="gen-status-select">
+              <option value="input">성적 입력</option>
+              <option value="replace">성적 없음 (다른 학기 성적으로 대체)</option>
+            </select>
+          </div>
+
+          <div id="gen-input-area">
+            <div class="subj-header">
+              <span>과목</span>
+              <span>원점수</span>
+              <span>성취도</span>
+              <span>제외</span>
+              <span></span>
+            </div>
+            <div id="gen-rows"></div>
+            <div class="add-row-wrap">
+              <button type="button" class="btn-ghost" id="add-gen-btn">+ 과목 추가</button>
+              <button type="button" class="link-btn" id="copy-prev-btn">이전 학기 과목명 불러오기</button>
+            </div>
+          </div>
+
+          <div id="gen-replace-notice" class="notice-box" style="display:none;"></div>
+        </section>
+
+        <!-- Physical Education & Arts -->
+        <section class="card" id="art-card">
+          <div class="card-head">
+            <div>
+              <div class="card-label">PHYSICAL EDUCATION &amp; ARTS</div>
+              <h2 class="card-title">체육·예술</h2>
+            </div>
+            <span class="card-badge">30점 만점</span>
+          </div>
+          <p class="card-sub">학기별 체육·음악·미술의 원점수를 입력하세요. A(80↑)·B(60~79)·C(60↓)를 자동 판별하고 전 학기 성취도를 합산합니다.</p>
+
+          <div class="control-row">
+            <span class="control-label">입력 방식</span>
+            <select class="control-select" id="art-mode-select">
+              <option value="auto">원점수로 자동 판별</option>
+              <option value="manual">성취도 직접 선택</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">체육·예술 학기</span>
+            <select class="control-select" id="art-sem-select"></select>
+          </div>
+
+          <label class="checkbox-banner">
+            <input type="checkbox" id="art-exempt-check" />
+            <span>이 학기는 자유학기 등으로 체육·예술 성적 미산출</span>
+          </label>
+
+          <div class="art-header">
+            <span>과목</span>
+            <span id="art-col2-head">원점수</span>
+            <span>성취도</span>
+            <span>미이수</span>
+            <span></span>
+          </div>
+          <div id="art-rows"></div>
+
+          <div class="add-row-wrap">
+            <button type="button" class="btn-ghost" id="add-art-btn">+ 과목 추가</button>
+            <span style="font-size:12px; color:var(--text-muted);">80점↑ A · 60~79점 B · 60점↓ C</span>
+          </div>
+
+          <div class="art-summary-grid">
+            <div class="art-stat">
+              <div class="art-stat-label">A</div>
+              <div class="art-stat-val"><span id="count-a" style="font-size:20px;color:var(--text);margin:0;">0</span><span>개</span></div>
+            </div>
+            <div class="art-stat">
+              <div class="art-stat-label">B</div>
+              <div class="art-stat-val"><span id="count-b" style="font-size:20px;color:var(--text);margin:0;">0</span><span>개</span></div>
+            </div>
+            <div class="art-stat">
+              <div class="art-stat-label">C</div>
+              <div class="art-stat-val"><span id="count-c" style="font-size:20px;color:var(--text);margin:0;">0</span><span>개</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sticky Summary & Actions -->
+      <div class="sticky-col">
+        <section class="score-card">
+          <div class="score-card-eyebrow">ACADEMIC SCORE</div>
+          <h2 class="score-card-title">교과 내신 점수</h2>
+          <div class="score-big-row">
+            <div class="score-big" id="total-score-text">—</div>
+            <div class="score-denom">/ 150</div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="score-progress"></div>
+          </div>
+          <div class="score-hint" id="score-hint">원점수를 입력하면 즉시 계산됩니다.</div>
+
+          <div class="score-breakdown">
+            <div class="sb-row">
+              <span>일반교과</span>
+              <span class="sb-val" id="gen-total-text">— / 120</span>
+            </div>
+            <div class="sb-row">
+              <span>체육·예술</span>
+              <span class="sb-val" id="art-total-text">— / 30</span>
+            </div>
+          </div>
+
+          <div class="score-breakdown" id="sem-breakdown-list" style="border-top:none; padding-top:0;"></div>
+
+          <div class="score-foot">
+            각 학기의 소수 넷째 자리에서 반올림한 셋째 자리 점수를 합산합니다.<br />
+            출결·봉사·학교활동(50점) 등 비교과는 제외됩니다.
+          </div>
+        </section>
+
+        <section class="card actions-card">
+          <button type="button" class="btn-primary" id="save-btn">이 기기에 저장</button>
+          <button type="button" class="btn-outline" id="print-btn">결과 인쇄 / PDF 저장</button>
+          <div class="actions-sub-row">
+            <button type="button" class="link-btn" id="sample-btn">학기별 예시 점수 넣기 ▾</button>
+            <button type="button" class="link-btn danger" id="reset-btn">전체 초기화</button>
+          </div>
+          <div class="sample-panel" id="sample-panel">
+            <div style="font-size:12.5px; font-weight:800; color:var(--primary);">원하는 학기에 원하는 점수 넣기</div>
+            <div class="sample-panel-row">
+              <select id="sample-sem-select" style="flex:1; min-width:120px;">
+                <option value="1-2">1학년 2학기</option>
+                <option value="2-1">2학년 1학기</option>
+                <option value="2-2">2학년 2학기</option>
+                <option value="3-1">3학년 1학기</option>
+                <option value="3-2">3학년 2학기</option>
+                <option value="all">전 학기 일괄</option>
+              </select>
+              <input type="number" id="sample-score-input" min="0" max="100" value="90" inputmode="numeric" style="width:76px; text-align:center; font-family:var(--font-mono);" placeholder="점수" />
+              <select id="sample-target-select" style="min-width:110px;">
+                <option value="both">일반+예체능</option>
+                <option value="gen">일반교과만</option>
+                <option value="art">체육·예술만</option>
+              </select>
+            </div>
+            <div class="sample-chips">
+              <button type="button" class="chip-btn" data-score="100">100점</button>
+              <button type="button" class="chip-btn" data-score="95">95점</button>
+              <button type="button" class="chip-btn" data-score="90">90점</button>
+              <button type="button" class="chip-btn" data-score="85">85점</button>
+              <button type="button" class="chip-btn" data-score="80">80점</button>
+              <button type="button" class="chip-btn" data-score="75">75점</button>
+              <button type="button" class="chip-btn" data-score="65">65점</button>
+            </div>
+            <div class="sample-panel-row" style="justify-content:flex-end;">
+              <button type="button" class="btn-sm-cancel" id="sample-close-btn">닫기</button>
+              <button type="button" class="btn-ghost" id="sample-apply-btn" style="padding:7px 14px;">이 학기에 적용</button>
+            </div>
+          </div>
+          <div class="confirm-reset-bar" id="confirm-reset-bar">
+            <span>입력한 모든 성적을 지울까요?</span>
+            <div class="confirm-btns">
+              <button type="button" class="btn-sm-cancel" id="cancel-reset-btn">취소</button>
+              <button type="button" class="btn-sm-danger" id="confirm-reset-btn">초기화</button>
+            </div>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted); line-height:1.5; padding:0 2px;">
+            입력값은 서버로 전송되지 않으며 현재 앱과 기기에 안전하게 보관됩니다.
+          </div>
+        </section>
+
+        <section class="card">
+          <button type="button" class="guide-toggle" id="guide-toggle">
+            <span>경기도 중등 교과 내신 계산 공식</span>
+            <span id="guide-arrow">▾</span>
+          </button>
+          <div class="guide-body" id="guide-body">
+            <ul>
+              <li><strong>1학년 2학기 (12점)</strong>: 4 + (성취도 합/과목수)×0.8 + (원점수 합/과목수)×0.04</li>
+              <li><strong>2학년 1·2학기 (각 24점)</strong>: 8 + (성취도 합/과목수)×1.6 + (원점수 합/과목수)×0.08</li>
+              <li><strong>3학년 1·2학기 (각 30점)</strong>: 10 + (성취도 합/과목수)×2 + (원점수 합/과목수)×0.1</li>
+              <li><strong>체육·예술 전 학년 (30점)</strong>: 10 + 20 × (3a + 2b + 1c) / (3 × 이수과목수)</li>
+              <li><strong>원점수→성취도</strong>: 일반교과 90↑ A(5), 80↑ B(4), 70↑ C(3), 60↑ D(2), 60↓ E(1) / 체육·예술 80↑ A, 60~79 B, 60↓ C</li>
+              <li><strong>소수점·대체 규칙</strong>: 각 영역·학기는 소수 넷째 자리에서 반올림(셋째 자리까지). 미산출 학기는 같은 학년 다른 학기 → 차상위 학년 → 차하위 학년 순으로 대체됩니다.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">저장되었습니다.</div>
+
+  <script>
+    (function () {
+
+      const _memStore = {};
+      function safeLSGet(k) {
+        try { return window.localStorage ? window.localStorage.getItem(k) : (_memStore[k] ?? null); } catch (e) { return _memStore[k] ?? null; }
+      }
+      function safeLSSet(k, v) {
+        _memStore[k] = v;
+        try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (e) {}
+      }
+      function safeSSGet(k) {
+        try { return window.sessionStorage ? window.sessionStorage.getItem(k) : (_memStore['ss_' + k] ?? null); } catch (e) { return _memStore['ss_' + k] ?? null; }
+      }
+      function safeSSSet(k, v) {
+        _memStore['ss_' + k] = v;
+        try { if (window.sessionStorage) window.sessionStorage.setItem(k, v); } catch (e) {}
+      }
+
+      const SEMESTERS = [
+        { id: '1-2', label: '1학년 2학기', max: 12, base: 4, gradeW: 0.8, rawW: 0.04 },
+        { id: '2-1', label: '2학년 1학기', max: 24, base: 8, gradeW: 1.6, rawW: 0.08 },
+        { id: '2-2', label: '2학년 2학기', max: 24, base: 8, gradeW: 1.6, rawW: 0.08 },
+        { id: '3-1', label: '3학년 1학기', max: 30, base: 10, gradeW: 2.0, rawW: 0.1 },
+        { id: '3-2', label: '3학년 2학기', max: 30, base: 10, gradeW: 2.0, rawW: 0.1 }
+      ];
+
+      const DEFAULT_GEN_SUBJECTS = ['국어', '영어', '수학', '사회', '과학', '도덕', '기술·가정', '역사', '정보'];
+      const DEFAULT_ART_SUBJECTS = ['체육', '음악', '미술'];
+      const GRADE_POINTS = { A: 5, B: 4, C: 3, D: 2, E: 1 };
+
+      const LS_PREFIX = 'gg_naesin150_';
+
+      let activeGenSem = safeSSGet('gg_active_gen_sem') || '1-2';
+      let activeArtSem = safeSSGet('gg_active_art_sem') || '1-2';
+      if (!SEMESTERS.some(s => s.id === activeGenSem)) activeGenSem = '1-2';
+      if (!SEMESTERS.some(s => s.id === activeArtSem)) activeArtSem = '1-2';
+
+      function makeDefaultGenList() {
+        return DEFAULT_GEN_SUBJECTS.map(name => ({ name, raw: '', grade: 'auto', excluded: false }));
+      }
+      function makeDefaultArtList() {
+        return DEFAULT_ART_SUBJECTS.map(name => ({ name, raw: '', grade: '', excluded: false }));
+      }
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = safeLSGet(LS_PREFIX + key);
+          if (!raw) return fallback;
+          return JSON.parse(raw);
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, val) {
+        try {
+          safeLSSet(LS_PREFIX + key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      // Per-key state
+      const state = {
+        gen: {},
+        genStatus: {},
+        art: {},
+        artExempt: {},
+        artMode: safeLSGet(LS_PREFIX + 'art_mode') || 'auto'
+      };
+
+      SEMESTERS.forEach(s => {
+        state.gen[s.id] = readJSON('gen_' + s.id, makeDefaultGenList());
+        state.genStatus[s.id] = safeLSGet(LS_PREFIX + 'gen_status_' + s.id) || 'input';
+        state.art[s.id] = readJSON('art_' + s.id, makeDefaultArtList());
+        state.artExempt[s.id] = safeLSGet(LS_PREFIX + 'art_exempt_' + s.id) === '1';
+      });
+
+      function saveGenSem(semId) {
+        writeJSON('gen_' + semId, state.gen[semId]);
+      }
+      function saveGenStatus(semId) {
+        safeLSSet(LS_PREFIX + 'gen_status_' + semId, state.genStatus[semId]);
+      }
+      function saveArtSem(semId) {
+        writeJSON('art_' + semId, state.art[semId]);
+      }
+      function saveArtExempt(semId) {
+        safeLSSet(LS_PREFIX + 'art_exempt_' + semId, state.artExempt[semId] ? '1' : '0');
+      }
+
+      function round3(num) {
+        return Math.round((num + Number.EPSILON) * 1000) / 1000;
+      }
+
+      function fmt3(num) {
+        return num.toFixed(3);
+      }
+
+      function autoGenGrade(rawVal) {
+        if (rawVal === '' || rawVal === null || rawVal === undefined) return '';
+        const n = Number(rawVal);
+        if (Number.isNaN(n) || n < 0 || n > 100) return '';
+        if (n >= 90) return 'A';
+        if (n >= 80) return 'B';
+        if (n >= 70) return 'C';
+        if (n >= 60) return 'D';
+        return 'E';
+      }
+
+      function autoArtGrade(rawVal) {
+        if (rawVal === '' || rawVal === null || rawVal === undefined) return '';
+        const n = Number(rawVal);
+        if (Number.isNaN(n) || n < 0 || n > 100) return '';
+        if (n >= 80) return 'A';
+        if (n >= 60) return 'B';
+        return 'C';
+      }
+
+      function getGenItemEffectiveGrade(item) {
+        if (item.excluded) return '';
+        if (item.raw === '' || item.raw === null) return '';
+        const n = Number(item.raw);
+        if (Number.isNaN(n) || n < 0 || n > 100) return '';
+        if (item.grade && item.grade !== 'auto') return item.grade;
+        return autoGenGrade(n);
+      }
+
+      function getArtItemEffectiveGrade(item) {
+        if (item.excluded) return '';
+        if (state.artMode === 'manual') {
+          return ['A', 'B', 'C'].includes(item.grade) ? item.grade : '';
+        }
+        if (item.raw === '' || item.raw === null) return '';
+        return autoArtGrade(item.raw);
+      }
+
+      // Compute raw averages for a semester
+      function getSemesterStats(semId) {
+        if (state.genStatus[semId] === 'replace') return null;
+        const rows = state.gen[semId] || [];
+        let count = 0;
+        let gradeSum = 0;
+        let rawSum = 0;
+        rows.forEach(item => {
+          if (item.excluded) return;
+          if (item.raw === '' || item.raw === null) return;
+          const n = Number(item.raw);
+          if (Number.isNaN(n) || n < 0 || n > 100) return;
+          const g = getGenItemEffectiveGrade(item);
+          if (!g || !GRADE_POINTS[g]) return;
+          count += 1;
+          gradeSum += GRADE_POINTS[g];
+          rawSum += n;
+        });
+        if (count === 0) return null;
+        return {
+          count,
+          gradeAvg: gradeSum / count,
+          rawAvg: rawSum / count
+        };
+      }
+
+      // Replacement order per Gyeonggi guidelines (유의사항 3)
+      const REPLACE_ORDER = {
+        '1-2': ['2-1', '2-2', '3-1', '3-2'],
+        '2-1': ['2-2', '3-1', '3-2', '1-2'],
+        '2-2': ['2-1', '3-2', '3-1', '1-2'],
+        '3-1': ['3-2', '2-1', '2-2', '1-2'],
+        '3-2': ['3-1', '2-2', '2-1', '1-2']
+      };
+
+      function calculateAll() {
+        const directStats = {};
+        SEMESTERS.forEach(s => {
+          directStats[s.id] = getSemesterStats(s.id);
+        });
+
+        const semResults = {};
+        let genTotal = 0;
+        let hasAnyGen = false;
+
+        SEMESTERS.forEach(s => {
+          let stats = directStats[s.id];
+          let replacedFrom = null;
+
+          if (!stats && state.genStatus[s.id] === 'replace') {
+            const candidates = REPLACE_ORDER[s.id] || [];
+            for (const cid of candidates) {
+              if (directStats[cid]) {
+                stats = directStats[cid];
+                replacedFrom = cid;
+                break;
+              }
+            }
+          }
+
+          if (stats) {
+            const rawScore = s.base + stats.gradeAvg * s.gradeW + stats.rawAvg * s.rawW;
+            const rounded = round3(rawScore);
+            semResults[s.id] = {
+              score: rounded,
+              replacedFrom,
+              status: state.genStatus[s.id]
+            };
+            genTotal = round3(genTotal + rounded);
+            hasAnyGen = true;
+          } else {
+            semResults[s.id] = {
+              score: null,
+              replacedFrom: null,
+              status: state.genStatus[s.id]
+            };
+          }
+        });
+
+        // Art & PE across all non-exempt semesters
+        let a = 0, b = 0, c = 0;
+        SEMESTERS.forEach(s => {
+          if (state.artExempt[s.id]) return;
+          const rows = state.art[s.id] || [];
+          rows.forEach(item => {
+            const g = getArtItemEffectiveGrade(item);
+            if (g === 'A') a += 1;
+            else if (g === 'B') b += 1;
+            else if (g === 'C') c += 1;
+          });
+        });
+
+        const artCount = a + b + c;
+        let artScore = null;
+        if (artCount > 0) {
+          artScore = round3(10 + 20 * ((3 * a + 2 * b + 1 * c) / (3 * artCount)));
+        }
+
+        let grandTotal = null;
+        if (hasAnyGen || artScore !== null) {
+          grandTotal = round3((hasAnyGen ? genTotal : 0) + (artScore !== null ? artScore : 0));
+        }
+
+        return {
+          semResults,
+          genTotal: hasAnyGen ? genTotal : null,
+          artCounts: { a, b, c, total: artCount },
+          artScore,
+          grandTotal
+        };
+      }
+
+      // Render Matrix
+      function renderMatrix() {
+        const tbody = document.getElementById('matrix-tbody');
+        tbody.innerHTML = '';
+
+        // Collect all unique general subject names in order
+        const genNames = [];
+        SEMESTERS.forEach(s => {
+          (state.gen[s.id] || []).forEach(item => {
+            if (item.name && !genNames.includes(item.name)) genNames.push(item.name);
+          });
+        });
+
+        const grp1 = document.createElement('tr');
+        grp1.className = 'matrix-group-row';
+        grp1.innerHTML = '<td colspan="6">일반교과 (120점)</td>';
+        tbody.appendChild(grp1);
+
+        genNames.forEach(name => {
+          const tr = document.createElement('tr');
+          const tdName = document.createElement('td');
+          tdName.textContent = name;
+          tr.appendChild(tdName);
+
+          SEMESTERS.forEach(s => {
+            const td = document.createElement('td');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'matrix-cell-btn';
+            btn.title = `${s.label} ${name} 입력으로 이동`;
+            btn.addEventListener('click', () => {
+              activeGenSem = s.id;
+              safeSSSet('gg_active_gen_sem', s.id);
+              renderGenTabs();
+              renderGenRows();
+              updateSummary();
+              document.getElementById('general-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            if (state.genStatus[s.id] === 'replace') {
+              btn.innerHTML = '<span class="cell-empty">대체</span>';
+            } else {
+              const found = (state.gen[s.id] || []).find(r => r.name === name);
+              if (!found || found.excluded || found.raw === '') {
+                btn.innerHTML = '<span class="cell-empty">미입력</span>';
+              } else {
+                const g = getGenItemEffectiveGrade(found);
+                btn.innerHTML = `<span class="cell-score">${found.raw}</span>` + (g ? `<span class="grade-badge grade-${g}">${g}</span>` : '');
+              }
+            }
+            td.appendChild(btn);
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+
+        // Art & PE group
+        const artNames = [];
+        SEMESTERS.forEach(s => {
+          (state.art[s.id] || []).forEach(item => {
+            if (item.name && !artNames.includes(item.name)) artNames.push(item.name);
+          });
+        });
+
+        const grp2 = document.createElement('tr');
+        grp2.className = 'matrix-group-row';
+        grp2.innerHTML = '<td colspan="6">체육·예술 (30점)</td>';
+        tbody.appendChild(grp2);
+
+        artNames.forEach(name => {
+          const tr = document.createElement('tr');
+          const tdName = document.createElement('td');
+          tdName.textContent = name;
+          tr.appendChild(tdName);
+
+          SEMESTERS.forEach(s => {
+            const td = document.createElement('td');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'matrix-cell-btn';
+            btn.addEventListener('click', () => {
+              activeArtSem = s.id;
+              safeSSSet('gg_active_art_sem', s.id);
+              document.getElementById('art-sem-select').value = s.id;
+              renderArtSection();
+              updateSummary();
+              document.getElementById('art-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            if (state.artExempt[s.id]) {
+              btn.innerHTML = '<span class="cell-empty">자유학기</span>';
+            } else {
+              const found = (state.art[s.id] || []).find(r => r.name === name);
+              if (!found || found.excluded) {
+                btn.innerHTML = '<span class="cell-empty">미이수</span>';
+              } else {
+                const g = getArtItemEffectiveGrade(found);
+                if (!g) {
+                  btn.innerHTML = '<span class="cell-empty">미입력</span>';
+                } else if (state.artMode === 'auto' && found.raw !== '') {
+                  btn.innerHTML = `<span class="cell-score">${found.raw}</span><span class="grade-badge grade-${g}">${g}</span>`;
+                } else {
+                  btn.innerHTML = `<span class="grade-badge grade-${g}">${g}</span>`;
+                }
+              }
+            }
+            td.appendChild(btn);
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Render General Tabs
+      function renderGenTabs() {
+        const wrap = document.getElementById('gen-tabs');
+        wrap.innerHTML = '';
+        SEMESTERS.forEach(s => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tab-btn' + (s.id === activeGenSem ? ' active' : '');
+          btn.textContent = s.label;
+          btn.addEventListener('click', () => {
+            activeGenSem = s.id;
+            safeSSSet('gg_active_gen_sem', s.id);
+            renderGenTabs();
+            renderGenRows();
+            updateSummary();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderGenRows() {
+        const sem = SEMESTERS.find(s => s.id === activeGenSem);
+        document.getElementById('gen-sem-title').textContent = `${sem.label} · ${sem.max}점`;
+
+        const statusSel = document.getElementById('gen-status-select');
+        statusSel.value = state.genStatus[activeGenSem];
+
+        const inputArea = document.getElementById('gen-input-area');
+        const replaceNotice = document.getElementById('gen-replace-notice');
+
+        if (state.genStatus[activeGenSem] === 'replace') {
+          inputArea.style.display = 'none';
+          replaceNotice.style.display = 'block';
+          const calc = calculateAll();
+          const res = calc.semResults[activeGenSem];
+          if (res && res.replacedFrom) {
+            const fromSem = SEMESTERS.find(s => s.id === res.replacedFrom);
+            replaceNotice.textContent = `${sem.label} 성적이 없어 경기도 지침에 따라 「${fromSem.label}」 성적으로 자동 대체 반영됩니다. (${fmt3(res.score)} / ${sem.max}점)`;
+          } else {
+            replaceNotice.textContent = '다른 학기 성적이 입력되면 경기도 지침(동일 학년 → 차상위 → 차하위 순)에 따라 자동으로 대체 반영됩니다.';
+          }
+          return;
+        }
+
+        inputArea.style.display = 'block';
+        replaceNotice.style.display = 'none';
+
+        const container = document.getElementById('gen-rows');
+        container.innerHTML = '';
+        const list = state.gen[activeGenSem];
+
+        list.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'subj-row' + (item.excluded ? ' excluded' : '');
+
+          const nameInput = document.createElement('input');
+          nameInput.type = 'text';
+          nameInput.value = item.name;
+          nameInput.placeholder = '과목명';
+          nameInput.addEventListener('input', e => {
+            item.name = e.target.value;
+            saveGenSem(activeGenSem);
+            renderMatrix();
+          });
+
+          const rawInput = document.createElement('input');
+          rawInput.type = 'number';
+          rawInput.min = '0';
+          rawInput.max = '100';
+          rawInput.inputMode = 'numeric';
+          rawInput.placeholder = '0~100';
+          rawInput.value = item.raw;
+          rawInput.disabled = item.excluded;
+
+          const gradeSel = document.createElement('select');
+          gradeSel.disabled = item.excluded;
+          const autoG = autoGenGrade(item.raw);
+          const opts = [
+            { val: 'auto', label: autoG ? `자동(${autoG})` : '자동' },
+            { val: 'A', label: 'A (5)' },
+            { val: 'B', label: 'B (4)' },
+            { val: 'C', label: 'C (3)' },
+            { val: 'D', label: 'D (2)' },
+            { val: 'E', label: 'E (1)' }
+          ];
+          opts.forEach(o => {
+            const op = document.createElement('option');
+            op.value = o.val;
+            op.textContent = o.label;
+            if ((item.grade || 'auto') === o.val) op.selected = true;
+            gradeSel.appendChild(op);
+          });
+
+          rawInput.addEventListener('input', e => {
+            let v = e.target.value;
+            if (v !== '') {
+              const num = Number(v);
+              if (num > 100) v = '100';
+              if (num < 0) v = '0';
+            }
+            item.raw = v;
+            const nextAuto = autoGenGrade(v);
+            gradeSel.options[0].textContent = nextAuto ? `자동(${nextAuto})` : '자동';
+            saveGenSem(activeGenSem);
+            renderMatrix();
+            updateSummary();
+          });
+
+          gradeSel.addEventListener('change', e => {
+            item.grade = e.target.value;
+            saveGenSem(activeGenSem);
+            renderMatrix();
+            updateSummary();
+          });
+
+          const exWrap = document.createElement('label');
+          exWrap.className = 'check-wrap';
+          const exCheck = document.createElement('input');
+          exCheck.type = 'checkbox';
+          exCheck.checked = !!item.excluded;
+          exCheck.title = '원점수 없음(산출 제외)';
+          exCheck.addEventListener('change', e => {
+            item.excluded = e.target.checked;
+            saveGenSem(activeGenSem);
+            renderGenRows();
+            renderMatrix();
+            updateSummary();
+          });
+          exWrap.appendChild(exCheck);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'del-btn';
+          delBtn.textContent = '×';
+          delBtn.title = '과목 삭제';
+          delBtn.addEventListener('click', () => {
+            list.splice(idx, 1);
+            saveGenSem(activeGenSem);
+            renderGenRows();
+            renderMatrix();
+            updateSummary();
+          });
+
+          row.appendChild(nameInput);
+          row.appendChild(rawInput);
+          row.appendChild(gradeSel);
+          row.appendChild(exWrap);
+          row.appendChild(delBtn);
+          container.appendChild(row);
+        });
+      }
+
+      // Render Art & PE
+      function initArtSemSelect() {
+        const sel = document.getElementById('art-sem-select');
+        sel.innerHTML = '';
+        SEMESTERS.forEach(s => {
+          const op = document.createElement('option');
+          op.value = s.id;
+          op.textContent = s.label;
+          if (s.id === activeArtSem) op.selected = true;
+          sel.appendChild(op);
+        });
+        document.getElementById('art-mode-select').value = state.artMode;
+      }
+
+      function renderArtSection() {
+        const exemptCheck = document.getElementById('art-exempt-check');
+        exemptCheck.checked = !!state.artExempt[activeArtSem];
+
+        const container = document.getElementById('art-rows');
+        container.innerHTML = '';
+        const list = state.art[activeArtSem];
+        const isExempt = !!state.artExempt[activeArtSem];
+        const isManual = state.artMode === 'manual';
+
+        document.getElementById('art-col2-head').textContent = isManual ? '—' : '원점수';
+
+        list.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'art-row' + (isExempt || item.excluded ? ' excluded' : '');
+
+          const nameInput = document.createElement('input');
+          nameInput.type = 'text';
+          nameInput.value = item.name;
+          nameInput.placeholder = '과목명';
+          nameInput.addEventListener('input', e => {
+            item.name = e.target.value;
+            saveArtSem(activeArtSem);
+            renderMatrix();
+          });
+
+          const rawInput = document.createElement('input');
+          rawInput.type = 'number';
+          rawInput.min = '0';
+          rawInput.max = '100';
+          rawInput.inputMode = 'numeric';
+          rawInput.placeholder = isManual ? '직접선택' : '0~100';
+          rawInput.value = item.raw;
+          rawInput.disabled = isExempt || item.excluded || isManual;
+
+          let gradeCell;
+          if (isManual) {
+            const gSel = document.createElement('select');
+            gSel.disabled = isExempt || item.excluded;
+            ['', 'A', 'B', 'C'].forEach(g => {
+              const op = document.createElement('option');
+              op.value = g;
+              op.textContent = g === '' ? '—' : g;
+              if ((item.grade || '') === g) op.selected = true;
+              gSel.appendChild(op);
+            });
+            gSel.addEventListener('change', e => {
+              item.grade = e.target.value;
+              saveArtSem(activeArtSem);
+              renderMatrix();
+              updateSummary();
+            });
+            gradeCell = gSel;
+          } else {
+            const badge = document.createElement('div');
+            const g = isExempt || item.excluded ? '' : autoArtGrade(item.raw);
+            badge.className = 'auto-pill ' + (g ? `grade-${g}` : 'grade-none');
+            badge.textContent = g || '—';
+            gradeCell = badge;
+          }
+
+          rawInput.addEventListener('input', e => {
+            let v = e.target.value;
+            if (v !== '') {
+              const num = Number(v);
+              if (num > 100) v = '100';
+              if (num < 0) v = '0';
+            }
+            item.raw = v;
+            if (!isManual && gradeCell) {
+              const g = isExempt || item.excluded ? '' : autoArtGrade(v);
+              gradeCell.className = 'auto-pill ' + (g ? `grade-${g}` : 'grade-none');
+              gradeCell.textContent = g || '—';
+            }
+            saveArtSem(activeArtSem);
+            renderMatrix();
+            updateSummary();
+          });
+
+          const exWrap = document.createElement('label');
+          exWrap.className = 'check-wrap';
+          const exCheck = document.createElement('input');
+          exCheck.type = 'checkbox';
+          exCheck.checked = !!item.excluded;
+          exCheck.disabled = isExempt;
+          exCheck.addEventListener('change', e => {
+            item.excluded = e.target.checked;
+            saveArtSem(activeArtSem);
+            renderArtSection();
+            renderMatrix();
+            updateSummary();
+          });
+          exWrap.appendChild(exCheck);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'del-btn';
+          delBtn.textContent = '×';
+          delBtn.addEventListener('click', () => {
+            list.splice(idx, 1);
+            saveArtSem(activeArtSem);
+            renderArtSection();
+            renderMatrix();
+            updateSummary();
+          });
+
+          row.appendChild(nameInput);
+          row.appendChild(rawInput);
+          row.appendChild(gradeCell);
+          row.appendChild(exWrap);
+          row.appendChild(delBtn);
+          container.appendChild(row);
+        });
+      }
+
+      // Update Summary Card
+      function updateSummary() {
+        const res = calculateAll();
+
+        document.getElementById('count-a').textContent = res.artCounts.a;
+        document.getElementById('count-b').textContent = res.artCounts.b;
+        document.getElementById('count-c').textContent = res.artCounts.c;
+
+        const curSem = SEMESTERS.find(s => s.id === activeGenSem);
+        const curSemRes = res.semResults[activeGenSem];
+        document.getElementById('gen-sem-live').textContent =
+          curSemRes && curSemRes.score !== null ? `${fmt3(curSemRes.score)} / ${curSem.max}점` : `— / ${curSem.max}점`;
+
+        document.getElementById('total-score-text').textContent =
+          res.grandTotal !== null ? fmt3(res.grandTotal) : '—';
+
+        const pct = res.grandTotal !== null ? Math.min(100, Math.max(0, (res.grandTotal / 150) * 100)) : 0;
+        document.getElementById('score-progress').style.width = pct.toFixed(1) + '%';
+
+        const hintEl = document.getElementById('score-hint');
+        if (res.grandTotal === null) {
+          hintEl.textContent = '원점수를 입력하면 즉시 150점 만점 내신이 계산됩니다.';
+        } else {
+          const filledGenCount = SEMESTERS.filter(s => res.semResults[s.id].score !== null).length;
+          const artDone = res.artScore !== null;
+          if (filledGenCount === 5 && artDone) {
+            hintEl.textContent = '전 학년 교과 내신 150점 산출이 완료되었습니다.';
+          } else {
+            hintEl.textContent = `일반교과 ${filledGenCount}/5학기 · 체육·예술 ${res.artCounts.total}과목 반영 중`;
+          }
+        }
+
+        document.getElementById('gen-total-text').textContent =
+          res.genTotal !== null ? `${fmt3(res.genTotal)} / 120` : '— / 120';
+        document.getElementById('art-total-text').textContent =
+          res.artScore !== null ? `${fmt3(res.artScore)} / 30` : '— / 30';
+
+        const bdList = document.getElementById('sem-breakdown-list');
+        bdList.innerHTML = '';
+        SEMESTERS.forEach(s => {
+          const r = res.semResults[s.id];
+          const row = document.createElement('div');
+          row.className = 'sb-row sub';
+          const left = document.createElement('span');
+          left.textContent = s.label;
+          if (r.replacedFrom) {
+            const fromS = SEMESTERS.find(x => x.id === r.replacedFrom);
+            const tag = document.createElement('span');
+            tag.className = 'sb-tag';
+            tag.textContent = `${fromS.label} 대체`;
+            left.appendChild(tag);
+          }
+          const right = document.createElement('span');
+          right.className = 'sb-val';
+          right.textContent = r.score !== null ? `${fmt3(r.score)} / ${s.max}` : '—';
+          row.appendChild(left);
+          row.appendChild(right);
+          bdList.appendChild(row);
+        });
+      }
+
+      // Toast
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      // Event listeners
+      document.getElementById('gen-status-select').addEventListener('change', e => {
+        state.genStatus[activeGenSem] = e.target.value;
+        saveGenStatus(activeGenSem);
+        renderGenRows();
+        renderMatrix();
+        updateSummary();
+      });
+
+      document.getElementById('add-gen-btn').addEventListener('click', () => {
+        state.gen[activeGenSem].push({ name: '', raw: '', grade: 'auto', excluded: false });
+        saveGenSem(activeGenSem);
+        renderGenRows();
+        renderMatrix();
+      });
+
+      document.getElementById('copy-prev-btn').addEventListener('click', () => {
+        const idx = SEMESTERS.findIndex(s => s.id === activeGenSem);
+        const srcIdx = idx > 0 ? idx - 1 : 1;
+        const srcSem = SEMESTERS[srcIdx];
+        const srcNames = (state.gen[srcSem.id] || []).map(x => x.name).filter(Boolean);
+        if (srcNames.length === 0) {
+          showToast('불러올 과목명이 없습니다.');
+          return;
+        }
+        const currentMap = new Map((state.gen[activeGenSem] || []).map(x => [x.name, x]));
+        state.gen[activeGenSem] = srcNames.map(name => currentMap.get(name) || { name, raw: '', grade: 'auto', excluded: false });
+        saveGenSem(activeGenSem);
+        renderGenRows();
+        renderMatrix();
+        updateSummary();
+        showToast(`${srcSem.label} 과목명을 불러왔습니다.`);
+      });
+
+      document.getElementById('art-mode-select').addEventListener('change', e => {
+        state.artMode = e.target.value;
+        safeLSSet(LS_PREFIX + 'art_mode', state.artMode);
+        renderArtSection();
+        renderMatrix();
+        updateSummary();
+      });
+
+      document.getElementById('art-sem-select').addEventListener('change', e => {
+        activeArtSem = e.target.value;
+        safeSSSet('gg_active_art_sem', activeArtSem);
+        renderArtSection();
+      });
+
+      document.getElementById('art-exempt-check').addEventListener('change', e => {
+        state.artExempt[activeArtSem] = e.target.checked;
+        saveArtExempt(activeArtSem);
+        renderArtSection();
+        renderMatrix();
+        updateSummary();
+      });
+
+      document.getElementById('add-art-btn').addEventListener('click', () => {
+        state.art[activeArtSem].push({ name: '', raw: '', grade: '', excluded: false });
+        saveArtSem(activeArtSem);
+        renderArtSection();
+        renderMatrix();
+      });
+
+      document.getElementById('save-btn').addEventListener('click', () => {
+        SEMESTERS.forEach(s => {
+          saveGenSem(s.id);
+          saveGenStatus(s.id);
+          saveArtSem(s.id);
+          saveArtExempt(s.id);
+        });
+        safeLSSet(LS_PREFIX + 'art_mode', state.artMode);
+        showToast('이 기기에 저장되었습니다.');
+      });
+
+      document.getElementById('print-btn').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        document.getElementById('confirm-reset-bar').classList.add('show');
+      });
+
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+        document.getElementById('confirm-reset-bar').classList.remove('show');
+      });
+
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        SEMESTERS.forEach(s => {
+          state.gen[s.id] = makeDefaultGenList();
+          state.genStatus[s.id] = 'input';
+          state.art[s.id] = makeDefaultArtList();
+          state.artExempt[s.id] = false;
+          saveGenSem(s.id);
+          saveGenStatus(s.id);
+          saveArtSem(s.id);
+          saveArtExempt(s.id);
+        });
+        document.getElementById('confirm-reset-bar').classList.remove('show');
+        renderGenTabs();
+        renderGenRows();
+        renderArtSection();
+        renderMatrix();
+        updateSummary();
+        showToast('전체 성적이 초기화되었습니다.');
+      });
+
+      document.getElementById('sample-btn').addEventListener('click', () => {
+        const panel = document.getElementById('sample-panel');
+        const semSel = document.getElementById('sample-sem-select');
+        semSel.value = activeGenSem;
+        panel.classList.toggle('show');
+      });
+
+      document.getElementById('sample-close-btn').addEventListener('click', () => {
+        document.getElementById('sample-panel').classList.remove('show');
+      });
+
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('sample-score-input').value = btn.getAttribute('data-score');
+        });
+      });
+
+      document.getElementById('sample-apply-btn').addEventListener('click', () => {
+        const semChoice = document.getElementById('sample-sem-select').value;
+        const targetChoice = document.getElementById('sample-target-select').value;
+        let rawVal = Number(document.getElementById('sample-score-input').value);
+        if (Number.isNaN(rawVal) || rawVal < 0) rawVal = 0;
+        if (rawVal > 100) rawVal = 100;
+        const scoreStr = String(Math.round(rawVal));
+
+        const targetSems = semChoice === 'all' ? SEMESTERS.map(s => s.id) : [semChoice];
+
+        targetSems.forEach(sid => {
+          if (targetChoice === 'both' || targetChoice === 'gen') {
+            state.genStatus[sid] = 'input';
+            saveGenStatus(sid);
+            state.gen[sid] = (state.gen[sid] || makeDefaultGenList()).map(item => ({
+              ...item,
+              raw: scoreStr,
+              grade: 'auto',
+              excluded: false
+            }));
+            saveGenSem(sid);
+          }
+          if (targetChoice === 'both' || targetChoice === 'art') {
+            state.artExempt[sid] = false;
+            saveArtExempt(sid);
+            state.art[sid] = (state.art[sid] || makeDefaultArtList()).map(item => ({
+              ...item,
+              raw: scoreStr,
+              grade: state.artMode === 'manual' ? autoArtGrade(scoreStr) : '',
+              excluded: false
+            }));
+            saveArtSem(sid);
+          }
+        });
+
+        if (semChoice !== 'all') {
+          activeGenSem = semChoice;
+          activeArtSem = semChoice;
+          safeSSSet('gg_active_gen_sem', semChoice);
+          safeSSSet('gg_active_art_sem', semChoice);
+          document.getElementById('art-sem-select').value = semChoice;
+        }
+
+        renderGenTabs();
+        renderGenRows();
+        renderArtSection();
+        renderMatrix();
+        updateSummary();
+
+        const label = semChoice === 'all' ? '전 학기' : SEMESTERS.find(s => s.id === semChoice).label;
+        showToast(`${label}에 ${scoreStr}점이 적용되었습니다.`);
+      });
+
+      document.getElementById('guide-toggle').addEventListener('click', () => {
+        const body = document.getElementById('guide-body');
+        const arrow = document.getElementById('guide-arrow');
+        const open = body.classList.toggle('open');
+        arrow.textContent = open ? '▴' : '▾';
+      });
+
+      // Init
+      renderGenTabs();
+      renderGenRows();
+      initArtSemSelect();
+      renderArtSection();
+      renderMatrix();
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>
