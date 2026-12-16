@@ -56,6 +56,110 @@
       overflow-x: hidden;
     }
 
+    /* Lock Screen */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .lock-screen.hidden {
+      display: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .lock-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .lock-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .lock-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .lock-input-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lock-input {
+      width: 100%;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      outline: none;
+    }
+
+    .lock-input:focus {
+      border-color: var(--accent);
+    }
+
+    .lock-error {
+      font-size: 12px;
+      color: var(--danger);
+      min-height: 18px;
+    }
+
+    .lock-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .lock-btn:disabled {
+      opacity: 0.6;
+    }
+
+    /* Main App */
     .app {
       display: flex;
       flex-direction: column;
@@ -65,7 +169,10 @@
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    /* Top Header */
+    .app.locked {
+      visibility: hidden;
+    }
+
     .topbar {
       display: flex;
       align-items: center;
@@ -193,7 +300,6 @@
       position: relative;
     }
 
-    /* Sidebar / List View */
     .sidebar {
       width: 100%;
       display: flex;
@@ -666,7 +772,21 @@
   </style>
 </head>
 <body>
-  <div class="app">
+  <!-- Lock Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h1 class="lock-title">개인 메모장 잠금</h1>
+      <p class="lock-desc">비밀번호를 입력하면 메모를 열고 수정할 수 있어요.</p>
+      <div class="lock-input-wrap">
+        <input type="password" inputmode="numeric" maxlength="12" class="lock-input" id="pinInput" placeholder="••••" autocomplete="off" />
+        <div class="lock-error" id="pinError"></div>
+      </div>
+      <button type="button" class="lock-btn" id="unlockBtn">열기</button>
+    </div>
+  </div>
+
+  <div class="app locked" id="appRoot">
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
@@ -681,11 +801,12 @@
           <div class="brand-title-row">
             <span class="brand-title">개인 메모장</span>
             <span class="brand-sub" id="totalCount">0</span>
-            <span class="sync-pill" id="syncPill"><span class="sync-dot"></span><span id="syncText">연결됨</span></span>
+            <span class="sync-pill" id="syncPill"><span class="sync-dot"></span><span id="syncText">실시간</span></span>
           </div>
         </div>
       </div>
       <div class="top-actions">
+        <button class="btn-ghost" id="lockBtn" title="잠그기">🔒</button>
         <button class="btn-ghost" id="refreshBtn" title="새로고침">↻</button>
         <button class="btn-ghost" id="exportAllBtn" title="전체 메모 텍스트로 내보내기">내보내기</button>
         <button class="btn-primary" id="newMemoBtn">+ 새 메모</button>
@@ -760,10 +881,13 @@
 
   <script>
     (function () {
-      const RTDB_BASE = "https://pickle-office-sia-8419-default-rtdb.asia-southeast1.firebasedatabase.app/office/sia_memo_v1";
+      const RTDB_ROOT = "https://pickle-office-sia-8419-default-rtdb.asia-southeast1.firebasedatabase.app/office";
+      const CHECK_HASH = "c0cb976286ad14b30141d821";
       const DEFAULT_CATEGORIES = ["링크·공유", "계정·정보", "아이디어", "할일", "일상·메모"];
       const IS_MINIAPP_BACKEND = !location.hostname.endsWith("github.io") && location.protocol !== "file:";
 
+      let activePin = "";
+      let activeRtdbBase = "";
       let memos = [];
       let categories = [...DEFAULT_CATEGORIES];
       let activeId = null;
@@ -773,6 +897,13 @@
       let lastEditAt = 0;
       let deleteConfirmTimer = null;
       let isConfirmingDelete = false;
+      let pollHandle = null;
+
+      const lockScreen = document.getElementById("lockScreen");
+      const appRoot = document.getElementById("appRoot");
+      const pinInput = document.getElementById("pinInput");
+      const pinError = document.getElementById("pinError");
+      const unlockBtn = document.getElementById("unlockBtn");
 
       const workspace = document.getElementById("workspace");
       const memoListEl = document.getElementById("memoList");
@@ -799,6 +930,20 @@
       const newCatInput = document.getElementById("newCatInput");
       const catManageList = document.getElementById("catManageList");
       const toastEl = document.getElementById("toast");
+
+      function normalizePin(raw) {
+        return String(raw || "")
+          .trim()
+          .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+      }
+
+      async function sha256Hex(str) {
+        const buf = new TextEncoder().encode(str);
+        const hashBuf = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hashBuf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
 
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -834,14 +979,41 @@
         });
       }
 
-      // API Layer (works both in Pickle Mini-App backend and GitHub Pages direct RTDB)
+      // API Layer
+      async function apiUnlock(pin) {
+        if (IS_MINIAPP_BACKEND) {
+          const res = await fetch("api/unlock", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Memo-Pin": pin },
+            body: JSON.stringify({ pin }),
+          });
+          if (res.status === 403) return { ok: false, invalid: true };
+          if (!res.ok) throw new Error("unlock failed");
+          return await res.json();
+        } else {
+          const chk = (await sha256Hex("sia-memo-check:" + pin)).slice(0, 24);
+          if (chk !== CHECK_HASH) return { ok: false, invalid: true };
+          const pathHash = (await sha256Hex("sia-memo-v2:" + pin)).slice(0, 16);
+          activeRtdbBase = `${RTDB_ROOT}/sia_memo_${pathHash}`;
+          const res = await fetch(activeRtdbBase + ".json");
+          if (!res.ok) throw new Error("rtdb failed");
+          const raw = (await res.json()) || {};
+          const rawMemos = raw.memos || {};
+          const list = Object.values(rawMemos).filter((m) => m && m.id);
+          const cats = Array.isArray(raw.categories) && raw.categories.length ? raw.categories : [...DEFAULT_CATEGORIES];
+          return { ok: true, memos: list, categories: cats };
+        }
+      }
+
       async function apiSync() {
         if (IS_MINIAPP_BACKEND) {
-          const res = await fetch("api/sync");
+          const res = await fetch("api/sync", {
+            headers: { "X-Memo-Pin": activePin },
+          });
           if (!res.ok) throw new Error("sync failed");
           return await res.json();
         } else {
-          const res = await fetch(RTDB_BASE + ".json");
+          const res = await fetch(activeRtdbBase + ".json");
           if (!res.ok) throw new Error("rtdb failed");
           const raw = (await res.json()) || {};
           const rawMemos = raw.memos || {};
@@ -855,12 +1027,12 @@
         if (IS_MINIAPP_BACKEND) {
           const res = await fetch("api/memo/save", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(memo),
+            headers: { "Content-Type": "application/json", "X-Memo-Pin": activePin },
+            body: JSON.stringify({ ...memo, pin: activePin }),
           });
           return res.ok;
         } else {
-          const res = await fetch(`${RTDB_BASE}/memos/${encodeURIComponent(memo.id)}.json`, {
+          const res = await fetch(`${activeRtdbBase}/memos/${encodeURIComponent(memo.id)}.json`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(memo),
@@ -873,12 +1045,12 @@
         if (IS_MINIAPP_BACKEND) {
           const res = await fetch("api/memo/delete", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ id }),
+            headers: { "Content-Type": "application/json", "X-Memo-Pin": activePin },
+            body: JSON.stringify({ id, pin: activePin }),
           });
           return res.ok;
         } else {
-          const res = await fetch(`${RTDB_BASE}/memos/${encodeURIComponent(id)}.json`, {
+          const res = await fetch(`${activeRtdbBase}/memos/${encodeURIComponent(id)}.json`, {
             method: "DELETE",
           });
           return res.ok;
@@ -889,46 +1061,18 @@
         if (IS_MINIAPP_BACKEND) {
           const res = await fetch("api/categories/save", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ categories: cats }),
+            headers: { "Content-Type": "application/json", "X-Memo-Pin": activePin },
+            body: JSON.stringify({ categories: cats, pin: activePin }),
           });
           return res.ok;
         } else {
-          const res = await fetch(`${RTDB_BASE}/categories.json`, {
+          const res = await fetch(`${activeRtdbBase}/categories.json`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(cats),
           });
           return res.ok;
         }
-      }
-
-      // Migrate any legacy localStorage memo_ items once
-      async function migrateLegacyLocal() {
-        const legacy = [];
-        try {
-          for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (k && k.startsWith("memo_")) {
-              const raw = localStorage.getItem(k);
-              if (raw) {
-                try {
-                  const obj = JSON.parse(raw);
-                  if (obj && obj.id) legacy.push({ key: k, memo: obj });
-                } catch (e) {}
-              }
-            }
-          }
-        } catch (e) {}
-        if (!legacy.length) return;
-        for (const item of legacy) {
-          if (!memos.some((m) => m.id === item.memo.id)) {
-            memos.push(item.memo);
-            await apiSaveMemo(item.memo);
-          }
-          try { localStorage.removeItem(item.key); } catch (e) {}
-        }
-        sortMemos();
       }
 
       function renderCategories() {
@@ -961,7 +1105,6 @@
         manageBtn.addEventListener("click", openCatModal);
         catStrip.appendChild(manageBtn);
 
-        // Update editor select options
         const prevVal = catSelect.value;
         catSelect.innerHTML = "";
         categories.forEach((c) => {
@@ -1145,7 +1288,7 @@
           isConfirmingDelete = true;
           deleteBtn.textContent = "정말 삭제?";
           deleteBtn.classList.add("confirming");
-          deleteConfirmTimer = setTimeout(resetDeleteConfirm, 3000);
+          deleteConfirmTimer = setTimeout(resetDeleteConfirm, 5000);
           return;
         }
         const targetId = activeId;
@@ -1182,7 +1325,6 @@
         renderList();
       });
 
-      // Category Management Modal
       function renderCatModal() {
         catManageList.innerHTML = "";
         categories.forEach((cat) => {
@@ -1274,8 +1416,8 @@
         showToast("텍스트 파일로 내보냈어요");
       });
 
-      // Background Sync
       async function pullLatest(manual) {
+        if (!activePin) return;
         if (Date.now() - lastEditAt < 2000 && !manual) return;
         try {
           const res = await apiSync();
@@ -1313,36 +1455,87 @@
 
       document.getElementById("refreshBtn").addEventListener("click", () => pullLatest(true));
       document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") pullLatest(false);
+        if (document.visibilityState === "visible" && activePin) pullLatest(false);
       });
-      setInterval(() => pullLatest(false), 5000);
 
-      // Init
-      (async function init() {
-        const initData = window.initialData;
-        if (initData && Array.isArray(initData.memos)) {
-          memos = initData.memos;
-          if (Array.isArray(initData.categories) && initData.categories.length) {
-            categories = initData.categories;
-          }
-          setSyncState(!!initData.connected, initData.connected ? "실시간" : "오프라인");
-        } else {
-          await pullLatest(false);
+      function lockApp() {
+        activePin = "";
+        activeRtdbBase = "";
+        memos = [];
+        activeId = null;
+        clearInterval(pollHandle);
+        try { sessionStorage.removeItem("sia_memo_pin"); } catch (e) {}
+        pinInput.value = "";
+        pinError.textContent = "";
+        appRoot.classList.add("locked");
+        lockScreen.classList.remove("hidden");
+        setTimeout(() => pinInput.focus(), 50);
+      }
+
+      document.getElementById("lockBtn").addEventListener("click", lockApp);
+
+      async function tryUnlock(rawPin) {
+        const pin = normalizePin(rawPin);
+        if (!pin) {
+          pinError.textContent = "비밀번호를 입력해 주세요.";
+          return;
         }
-
-        await migrateLegacyLocal();
-        sortMemos();
-        renderCategories();
-        renderList();
-
+        pinError.textContent = "";
+        unlockBtn.disabled = true;
+        unlockBtn.textContent = "확인 중...";
         try {
-          const lastId = sessionStorage.getItem("memo_active_id");
-          if (lastId && memos.some((m) => m.id === lastId)) {
-            openMemo(lastId);
-          } else if (window.innerWidth >= 768 && memos.length > 0) {
-            openMemo(memos[0].id);
+          const res = await apiUnlock(pin);
+          if (!res || res.invalid || !res.ok) {
+            pinError.textContent = "비밀번호가 맞지 않아요.";
+            pinInput.select();
+            return;
+          }
+          activePin = pin;
+          try { sessionStorage.setItem("sia_memo_pin", pin); } catch (e) {}
+          memos = Array.isArray(res.memos) ? res.memos : [];
+          categories = Array.isArray(res.categories) && res.categories.length ? res.categories : [...DEFAULT_CATEGORIES];
+          sortMemos();
+          renderCategories();
+          renderList();
+          setSyncState(true, "실시간");
+
+          lockScreen.classList.add("hidden");
+          appRoot.classList.remove("locked");
+
+          try {
+            const lastId = sessionStorage.getItem("memo_active_id");
+            if (lastId && memos.some((m) => m.id === lastId)) {
+              openMemo(lastId);
+            } else if (window.innerWidth >= 768 && memos.length > 0) {
+              openMemo(memos[0].id);
+            }
+          } catch (e) {}
+
+          clearInterval(pollHandle);
+          pollHandle = setInterval(() => pullLatest(false), 5000);
+        } catch (e) {
+          pinError.textContent = "연결에 실패했어요. 잠시 후 다시 시도해 주세요.";
+        } finally {
+          unlockBtn.disabled = false;
+          unlockBtn.textContent = "열기";
+        }
+      }
+
+      unlockBtn.addEventListener("click", () => tryUnlock(pinInput.value));
+      pinInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") tryUnlock(pinInput.value);
+      });
+
+      // Init: auto-unlock if same tab session already unlocked
+      (function init() {
+        try {
+          const savedPin = sessionStorage.getItem("sia_memo_pin");
+          if (savedPin) {
+            tryUnlock(savedPin);
+            return;
           }
         } catch (e) {}
+        setTimeout(() => pinInput.focus(), 80);
       })();
     })();
   </script>
